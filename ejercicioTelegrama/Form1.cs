@@ -29,7 +29,7 @@ namespace Prueba2
             }
 
             // Telegrama urgente?
-            if (chkUrgente.Checked)
+            if (rbUrgente.Checked)
             {
                 tipoTelegrama = 'u';
             }
