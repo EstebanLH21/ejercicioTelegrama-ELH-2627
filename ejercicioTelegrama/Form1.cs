@@ -1,19 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-
 
 namespace Prueba2
 {
     public partial class Form1 : Form
     {
-       
+        public Form1()
+        {
+            InitializeComponent();
+        }
 
         private void btnCalcularPrecio_Click(object sender, EventArgs e)
         {
@@ -21,15 +16,27 @@ namespace Prueba2
             char tipoTelegrama = 'o';
             int numPalabras = 0;
             double coste;
-            //Leo el telegrama
+
+            // Leo el telegrama
             textoTelegrama = txtTelegrama.Text;
-            // telegrama urgente?
+
+            // Compruebo si el telegrama está vacío
+            if (string.IsNullOrWhiteSpace(textoTelegrama))
+            {
+                MessageBox.Show("Introduce un telegrama");
+                txtPrecio.Clear();
+                return;
+            }
+
+            // Telegrama urgente?
             if (chkUrgente.Checked)
             {
                 tipoTelegrama = 'u';
             }
-            //Obtengo el número de palabras que forma el telegrama
+
+            // Obtengo el número de palabras
             textoTelegrama = textoTelegrama.Trim();
+
             if (textoTelegrama.Length > 0)
             {
                 numPalabras = textoTelegrama.Split(
@@ -37,7 +44,8 @@ namespace Prueba2
                     StringSplitOptions.RemoveEmptyEntries
                 ).Length;
             }
-            //Si el telegrama es ordinario
+
+            // Si el telegrama es ordinario
             if (tipoTelegrama == 'o')
             {
                 if (numPalabras <= 10)
@@ -46,12 +54,12 @@ namespace Prueba2
                 }
                 else
                 {
-                    coste = 0.5 * numPalabras;
+                    coste = 2.5 + 0.5 * (numPalabras - 10);
                 }
             }
             else
-            //Si el telegrama es urgente
             {
+                // Si el telegrama es urgente
                 if (tipoTelegrama == 'u')
                 {
                     if (numPalabras <= 10)
@@ -68,9 +76,8 @@ namespace Prueba2
                     coste = 0;
                 }
             }
+
             txtPrecio.Text = coste.ToString() + " euros";
         }
-
     }
-
 }
